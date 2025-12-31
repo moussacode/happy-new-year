@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonne Année 2026 - P9 Simplon Dakar</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Pacifico&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .countdown-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+    }
+    
+    .promo-tag {
+      font-size: 2rem;
+      color: #00d4ff;
+    
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeInDown 1s ease forwards;
+      letter-spacing: 3px;
+    }
+    
+    .countdown {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .time-unit {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px 40px;
+      min-width: 150px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transform: scale(0);
+      animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+      transition: transform 0.3s ease;
+    }
+    
+    .time-unit:hover {
+      transform: scale(1.05);
+    }
+    
+    .time-unit:nth-child(1) { animation-delay: 0.2s; }
+    .time-unit:nth-child(2) { animation-delay: 0.4s; }
+    .time-unit:nth-child(3) { animation-delay: 0.6s; }
+    .time-unit:nth-child(4) { animation-delay: 0.8s; }
+    
+    .number {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #fff;
+     
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .label {
+      font-size: 1rem;
+      color: #00d4ff;
+      text-transform: uppercase;
+      margin-top: 10px;
+      letter-spacing: 2px;
+    }
+    
+    .celebration {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    
+    .celebration.active {
+      animation: celebrationAppear 1s ease forwards;
+    }
+    
+    .year-2025 {
+      font-size: 10rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f7d794);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite;
+      filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+    }
+    
+    .happy-new-year {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #fff;
+      margin-top: 20px;
+      
+    }
+    
+    .simplon-message {
+      font-size: 2rem;
+      color: #00d4ff;
+      margin-top: 30px;
+   
+    }
+    img{
+        width: 80px;
+        height: 70px;
+    }
+    /* Particules */
+    .particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    /* Feux d'artifice */
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    /* Confettis */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes popIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes celebrationAppear {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    
+    @media (max-width: 768px) {
+      .promo-tag {
+        font-size: 1.5rem;
+      }
+      .countdown {
+        gap: 15px;
+      }
+      .time-unit {
+        min-width: 100px;
+        padding: 20px 25px;
+      }
+      .number {
+        font-size: 2.5rem;
+      }
+      .year-2025 {
+        font-size: 5rem;
+      }
+      .happy-new-year {
+        font-size: 2rem;
+      }
+      .simplon-message {
+        font-size: 1.5rem;
+      }
+    }
+     /* Responsive Design */
+    @media (max-width: 1200px) {
+      .promo-tag {
+        font-size: 1.8rem;
+      }
+      .time-unit {
+        min-width: 130px;
+        padding: 25px 35px;
+      }
+      .number {
+        font-size: 3.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .promo-tag {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        padding: 0 20px;
+      }
+      .countdown {
+        gap: 15px;
+        padding: 0 20px;
+      }
+      .time-unit {
+        min-width: 80px;
+        padding: 15px 20px;
+      }
+      .number {
+        font-size: 2.5rem;
+      }
+      .label {
+        font-size: 0.8rem;
+      }
+      .year-2025 {
+        font-size: 5rem;
+      }
+      .happy-new-year {
+        font-size: 2rem;
+      }
+      .simplon-message {
+        font-size: 1.3rem;
+        padding: 0 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .promo-tag {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+      }
+      .countdown {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .time-unit {
+        min-width: 70px;
+        padding: 12px 15px;
+        border-radius: 15px;
+      }
+      .number {
+        font-size: 2rem;
+      }
+      .label {
+        font-size: 0.7rem;
+        margin-top: 5px;
+        letter-spacing: 1px;
+      }
+      .year-2025 {
+        font-size: 3.5rem;
+      }
+      .happy-new-year {
+        font-size: 1.5rem;
+        margin-top: 15px;
+      }
+      .simplon-message {
+        font-size: 1rem;
+        margin-top: 20px;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      .promo-tag {
+        font-size: 0.9rem;
+      }
+      .countdown {
+        gap: 8px;
+      }
+      .time-unit {
+        min-width: 60px;
+        padding: 10px 12px;
+      }
+      .number {
+        font-size: 1.8rem;
+      }
+      .label {
+        font-size: 0.6rem;
+      }
+      .year-2025 {
+        font-size: 3rem;
+      }
+      .happy-new-year {
+        font-size: 1.2rem;
+      }
+      .simplon-message {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="countdown-container" id="countdownContainer">
+      <div class="promo-tag">
+        <div>P9</div>
+        <img src="Logo_balnc.png" alt="" srcset="">
+      </div>
+      <div class="countdown">
+        <div class="time-unit">
+          <div class="number" id="days">00</div>
+          <div class="label">Jours</div>
+        </div>
+        <div class="time-unit">
+          <div class="number" id="hours">00</div>
+          <div class="label">Heures</div>
+        </div>
+        <div class="time-unit">
+          <div class="number" id="minutes">00</div>
+          <div class="label">Minutes</div>
+        </div>
+        <div class="time-unit">
+          <div class="number" id="seconds">00</div>
+          <div class="label">Secondes</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="celebration" id="celebration">
+      <div class="year-2025">2026</div>
+      <div class="happy-new-year">Bonne Année !</div>
+      <div class="simplon-message">Promo P9 <br><img src="Logo_balnc.png" alt="" srcset=""></div>
+    </div>
+  </div>
+
+  <script>
+    // Date cible : 1er janvier 2026
+    const targetDate = new Date('January 1, 2026 00:00:00').getTime();
+    
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const countdownContainer = document.getElementById('countdownContainer');
+    const celebration = document.getElementById('celebration');
+    
+    let celebrationStarted = false;
+    let countdownInterval;
+    
+    // Fonction de mise à jour du compte à rebours
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      
+      if (distance < 0) {
+        if (!celebrationStarted) {
+          clearInterval(countdownInterval);
+          startCelebration();
+        }
+        return;
+      }
+      
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      daysEl.textContent = String(d).padStart(2, '0');
+      hoursEl.textContent = String(h).padStart(2, '0');
+      minutesEl.textContent = String(m).padStart(2, '0');
+      secondsEl.textContent = String(s).padStart(2, '0');
+      
+      // Animation pulse pour les 10 dernières secondes
+      if (distance < 10000) {
+        secondsEl.parentElement.style.animation = 'pulse 0.5s infinite';
+        secondsEl.parentElement.style.borderColor = '#ff6b6b';
+      }
+    }
+    
+    // Démarrer la célébration
+    function startCelebration() {
+      celebrationStarted = true;
+      countdownContainer.style.opacity = '0';
+      countdownContainer.style.transform = 'translate(-50%, -50%) scale(0.8)';
+      countdownContainer.style.transition = 'all 0.5s ease';
+      
+      setTimeout(() => {
+        countdownContainer.style.display = 'none';
+        celebration.classList.add('active');
+        createFireworks();
+        createConfetti();
+      }, 500);
+    }
+    
+    // Créer des particules flottantes
+    function createParticles() {
+      setInterval(() => {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = '100%';
+        particle.style.width = (Math.random() * 5 + 3) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        const colors = ['#fff', '#00d4ff', '#ff6b6b', '#4ecdc4'];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        
+        document.body.appendChild(particle);
+        
+        const duration = Math.random() * 3000 + 2000;
+        const startTime = Date.now();
+        
+        function animate() {
+          const elapsed = Date.now() - startTime;
+          const progress = elapsed / duration;
+          
+          if (progress < 1) {
+            particle.style.transform = `translateY(-${progress * window.innerHeight}px) translateX(${Math.sin(progress * 5) * 50}px)`;
+            requestAnimationFrame(animate);
+          } else {
+            particle.remove();
+          }
+        }
+        
+        animate();
+      }, 300);
+    }
+    
+    // Créer des feux d'artifice
+    function createFireworks() {
+      setInterval(() => {
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight * 0.6;
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f7d794', '#96ceb4', '#dfe6e9', '#00d4ff', '#ff9ff3'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Créer l'explosion
+        for (let i = 0; i < 40; i++) {
+          const firework = document.createElement('div');
+          firework.className = 'firework';
+          firework.style.left = x + 'px';
+          firework.style.top = y + 'px';
+          firework.style.background = color;
+          firework.style.boxShadow = `0 0 15px ${color}`;
+          
+          document.body.appendChild(firework);
+          
+          const angle = (Math.PI * 2 * i) / 40;
+          const velocity = Math.random() * 4 + 3;
+          let vx = Math.cos(angle) * velocity;
+          let vy = Math.sin(angle) * velocity;
+          let posX = x;
+          let posY = y;
+          let opacity = 1;
+          
+          function animateFirework() {
+            posX += vx;
+            posY += vy;
+            vy += 0.15; // gravité
+            vx *= 0.98; // friction
+            opacity -= 0.015;
+            
+            firework.style.left = posX + 'px';
+            firework.style.top = posY + 'px';
+            firework.style.opacity = opacity;
+            
+            if (opacity > 0 && posY < window.innerHeight) {
+              requestAnimationFrame(animateFirework);
+            } else {
+              firework.remove();
+            }
+          }
+          
+          animateFirework();
+        }
+      }, 600);
+    }
+    
+    // Créer des confettis
+    function createConfetti() {
+      setInterval(() => {
+        for (let i = 0; i < 3; i++) {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-20px';
+          
+          const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f7d794', '#96ceb4', '#00d4ff'];
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = (Math.random() * 12 + 6) + 'px';
+          confetti.style.height = (Math.random() * 12 + 6) + 'px';
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          
+          document.body.appendChild(confetti);
+          
+          const duration = Math.random() * 3000 + 2500;
+          const rotation = Math.random() * 720 - 360;
+          const drift = Math.random() * 200 - 100;
+          const startTime = Date.now();
+          
+          function animateConfetti() {
+            const elapsed = Date.now() - startTime;
+            const progress = elapsed / duration;
+            
+            if (progress < 1) {
+              const y = progress * (window.innerHeight + 50);
+              const x = Math.sin(progress * 4) * drift;
+              const rot = rotation * progress;
+              confetti.style.transform = `translateY(${y}px) translateX(${x}px) rotate(${rot}deg)`;
+              requestAnimationFrame(animateConfetti);
+            } else {
+              confetti.remove();
+            }
+          }
+          
+          animateConfetti();
+        }
+      }, 150);
+    }
+    
+    // Initialisation
+    updateCountdown();
+    countdownInterval = setInterval(updateCountdown, 1000);
+    createParticles();
+    
+    // POUR TESTER LA CÉLÉBRATION IMMÉDIATEMENT (décommenter la ligne suivante)
+    // setTimeout(() => startCelebration(), 2000);
+  </script>
+</body>
+</html>
